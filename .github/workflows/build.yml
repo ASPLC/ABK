@@ -2966,6 +2966,15 @@ jobs:
             fi
           fi
 
+      - name: Apply Haotian BBRv3 backport (Android 15 / 6.6.118)
+        if: inputs.android_version == 'android15' && inputs.kernel_version == '6.6' && inputs.sub_level == '118'
+        working-directory: ${{ env.KERNEL_ROOT }}/common
+        run: |
+          set -euo pipefail
+          PATCH="$GITHUB_WORKSPACE/.github/patches/haotian-bbrv3-6.6.118.patch"
+          patch -p1 --dry-run < "$PATCH"
+          patch -p1 < "$PATCH"
+
       - name: 应用自定义内核选项
         if: inputs.custom_kernel_options != ''
         working-directory: ${{ env.KERNEL_ROOT }}
