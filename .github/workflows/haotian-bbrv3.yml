@@ -1,0 +1,52 @@
+name: Haotian 6.6.118 BBRv3 build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  build-haotian:
+    uses: ./.github/workflows/build.yml
+    secrets: inherit
+    with:
+      source_mode: aosp
+      android_version: android15
+      kernel_version: "6.6"
+      sub_level: "118"
+      os_patch_level: "2026-01"
+      revision: ""
+      ksu_variant: None
+      ksu_branch: "Stable(标准)"
+      custom_ref: ""
+      version: "haotian-bbrv3-v1"
+      build_time: "N"
+      use_zram: true
+      use_bbg: false
+      use_ddk: false
+      use_ntsync: false
+      use_networking: true
+      use_kpm: false
+      use_rekernel: false
+      enable_susfs: false
+      supp_op: false
+      virtualization_support: off
+      zram_full_algo: true
+      zram_extra_algos: ""
+      kpm_password: ""
+      nyasu_modules: ""
+      upload_aux_artifacts: true
+      custom_kernel_options: |
+        CONFIG_TCP_CONG_BBR3=y
+        CONFIG_DEFAULT_BBR3=y
+        # CONFIG_DEFAULT_BBR is not set
+        # CONFIG_DEFAULT_CUBIC is not set
+        CONFIG_DEFAULT_TCP_CONG="bbr3"
+        CONFIG_NET_SCH_FQ=y
+        CONFIG_NET_SCH_DEFAULT=y
+        CONFIG_DEFAULT_FQ=y
+        # CONFIG_DEFAULT_FQ_CODEL is not set
+        # CONFIG_DEFAULT_PFIFO_FAST is not set
+        CONFIG_DEFAULT_NET_SCH="fq"
