@@ -21,8 +21,8 @@ jobs:
       ksu_variant: None
       ksu_branch: "Stable(标准)"
       custom_ref: ""
-      version: "haotian-bbrv3-v1"
-      build_time: "N"
+      version: "6.6.118-android15-8-gf72a02f47f4b-abogki551678766-4k"
+      build_time: "Thu Aug 27 01:49:35 UTC 2026"
       use_zram: true
       use_bbg: false
       use_ddk: false
